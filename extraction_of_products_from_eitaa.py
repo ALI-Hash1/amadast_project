@@ -8,6 +8,10 @@ import g4f
 import g4f.Provider as P
 from selenium.webdriver import Chrome
 from selenium.webdriver.common.by import By
+from selenium import webdriver
+from selenium.webdriver.chrome.service import Service
+from selenium.webdriver.chrome.options import Options
+from webdriver_manager.chrome import ChromeDriverManager
 
 import queing_and_saving
 
@@ -161,7 +165,22 @@ keywords = get_keywords_from_ai(CATEGORY_NAME)
 print("\n Final Result (Keyword List):")
 print(keywords)
 
-driver = Chrome()
+
+def get_driver():
+    """
+    Initializes a headless Chrome driver suitable for Docker environments.
+    """
+    chrome_options = Options()
+    chrome_options.add_argument('--headless')  # Necessary for Docker (no monitor)
+    chrome_options.add_argument('--no-sandbox')
+    chrome_options.add_argument('--disable-dev-shm-usage')
+    chrome_options.add_argument('--window-size=1920,1080')
+
+    # Automatically manages the correct ChromeDriver version
+    service = Service(ChromeDriverManager().install())
+    return webdriver.Chrome(service=service, options=chrome_options)
+
+driver = get_driver()
 
 
 def eitaa_login():

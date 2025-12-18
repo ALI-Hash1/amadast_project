@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  # Redis Container
+  redis:
+    image: redis:alpine
+    container_name: eitaa_redis
+    ports:
+      - "6379:6379"
+
+  # Python Application Container
+  app:
+    build: .
+    container_name: eitaa_crawler
+    depends_on:
+      - redis
+    environment:
+      - REDIS_HOST=redis
+    volumes:
+      - .:/app  # Maps your local folder to container for easy debugging
